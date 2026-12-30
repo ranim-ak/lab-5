@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/style.css">
+<title>Inscription — TEK-UP Code Club</title>
+    <meta name="description" content="Formulaire d'inscription pour rejoindre le TEK-UP Code Club.">
+    <meta name="author" content="Ranim Akermi">
+</head>
+<body>
+
+    <header>
+        <a href="index.html">
+            <img src="images/logo.png"
+                 alt="TEK-UP Code Club — accueil"
+                 width="180" height="80">
+        </a>
+
+        <h1>TEK-UP Code Club</h1>
+
+        <nav aria-label="Navigation principale">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="activites.html">Activités</a></li>
+                <li><a href="inscription.html" aria-current="page">Inscription</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Inscription au TEK-UP Code Club</h2>
+        <p>
+            Vous souhaitez rejoindre notre club ?
+            Remplissez le formulaire suivant.
+        </p>
+
+        <form action="merci.html" method="get">
+            <fieldset>
+                <legend>Vos coordonnées</legend>
+
+                <p>
+                    <label for="nom">Nom et prénom :</label>
+                    <input type="text"
+                           id="nom"
+                           name="nom"
+                           minlength="3"
+                           required
+                           autocomplete="name">
+                </p>
+
+                <p>
+                    <label for="email">Adresse e-mail :</label>
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           required
+                           autocomplete="email">
+                </p>
+
+                <p>
+                    <label for="telephone">Téléphone (8 chiffres) :</label>
+                    <input type="tel"
+                           id="telephone"
+                           name="telephone"
+                           pattern="[0-9]{8}"
+                           title="Entrez exactement 8 chiffres."
+                           required
+                           autocomplete="tel">
+                </p>
+
+                <p>
+                    <label for="naissance">Date de naissance :</label>
+                    <input type="date"
+                           id="naissance"
+                           name="naissance"
+                           autocomplete="bday">
+                </p>
+            </fieldset>
+
+            <fieldset>
+                <legend>Niveau d'études</legend>
+
+                <p>
+                    <input type="radio" id="licence" name="niveau" value="licence" required>
+                    <label for="licence">Licence</label>
+                </p>
+
+                <p>
+                    <input type="radio" id="ingenieur" name="niveau" value="ingenieur">
+                    <label for="ingenieur">Cycle ingénieur</label>
+                </p>
+
+                <p>
+                    <input type="radio" id="master" name="niveau" value="master">
+                    <label for="master">Master</label>
+                </p>
+            </fieldset>
+
+            <fieldset>
+                <legend>Activités qui vous intéressent</legend>
+
+                <p>
+                    <input type="checkbox" id="web" name="activites" value="web">
+                    <label for="web">Développement web</label>
+                </p>
+
+                <p>
+                    <input type="checkbox" id="ia" name="activites" value="ia">
+                    <label for="ia">Intelligence artificielle</label>
+                </p>
+
+                <p>
+                    <input type="checkbox" id="programmation" name="activites" value="programmation">
+                    <label for="programmation">Programmation</label>
+                </p>
+            </fieldset>
+
+            <fieldset>
+                <legend>Vos préférences</legend>
+
+                <p>
+                    <label for="atelier">Atelier préféré :</label>
+                    <select id="atelier" name="atelier">
+                        <option value="">-- Choisissez un atelier --</option>
+                        <optgroup label="Développement">
+                            <option value="html-css">HTML / CSS</option>
+                            <option value="javascript">JavaScript</option>
+                        </optgroup>
+                        <optgroup label="Programmation">
+                            <option value="python">Python</option>
+                            <option value="java">Java</option>
+                        </optgroup>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="langage">Langage principal :</label>
+                    <input type="text" id="langage" name="langage" list="langages">
+                    <datalist id="langages">
+                        <option value="Python">
+                        <option value="Java">
+                        <option value="C">
+                        <option value="JavaScript">
+                        <option value="PHP">
+                    </datalist>
+                </p>
+
+                <p>
+                    <label for="motivation">Pourquoi souhaitez-vous rejoindre le club ?</label>
+                    <br>
+                    <textarea id="motivation"
+                              name="motivation"
+                              rows="5"
+                              cols="40"
+                              maxlength="500"
+                              placeholder="Présentez votre motivation (500 caractères maximum)."></textarea>
+                </p>
+            </fieldset>
+
+            <p>
+                <input type="checkbox"
+                       id="reglement"
+                       name="reglement"
+                       value="accepte"
+                       required>
+                <label for="reglement">
+                    J'accepte le
+                    <a href="docs/reglement.pdf" target="_blank" rel="noopener noreferrer">
+                        règlement du club (PDF)
+                    </a>.
+                </label>
+            </p>
+
+            <p>
+                <button type="submit">Envoyer</button>
+                <button type="reset">Effacer</button>
+            </p>
+        </form>
+
+        <!--
+        Expériences demandées dans le TP 3 :
+        1. Formulaire vide : le navigateur affiche des messages de validation
+           pour les champs obligatoires ou au format incorrect.
+        2. Les données envoyées apparaissent dans l'URL avec GET.
+           Chaque clé correspond à l'attribut name. Un champ sans name
+           n'est pas transmis. Les cases cochées seulement sont envoyées.
+        3. Si required est supprimé, le navigateur ne bloque plus l'envoi
+           pour ce champ : la validation côté client peut être contournée.
+        4. POST évite d'afficher les valeurs dans l'URL, mais ne chiffre pas
+           les données. HTTPS est nécessaire pour chiffrer la communication.
+           Un vrai site doit aussi valider les données côté serveur.
+        -->
+    </main>
+
+    <footer>
+        <address>
+            Contact :
+            <a href="mailto:club@tek-up.tn?subject=Inscription%20au%20club">
+                club@tek-up.tn
+            </a>
+            <br>
+            Téléphone :
+            <a href="tel:+21670000000">+216 70 000 000</a>
+        </address>
+        <small>&copy; 2026 &mdash; TEK-UP Code Club. Tous droits réservés.</small>
+    </footer>
+
+</body>
+</html>

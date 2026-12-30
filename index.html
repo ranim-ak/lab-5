@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/style.css">
+<title>Accueil — TEK-UP Code Club</title>
+    <meta name="description" content="Découvrez le TEK-UP Code Club, ses activités et ses événements.">
+    <meta name="author" content="Ranim Akermi">
+</head>
+<body>
+
+    <!-- En-tête commun : logo, nom du club et navigation -->
+    <header>
+        <a href="index.html">
+            <img src="images/logo.png"
+                 alt="TEK-UP Code Club — accueil"
+                 width="180" height="80">
+        </a>
+
+        <h1>TEK-UP Code Club</h1>
+
+        <nav aria-label="Navigation principale">
+            <ul>
+                <li><a href="index.html" aria-current="page">Accueil</a></li>
+                <li><a href="activites.html">Activités</a></li>
+                <li><a href="inscription.html">Inscription</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Bienvenue au TEK-UP Code Club !</h2>
+            <p>
+                Notre club rassemble les étudiants passionnés par
+                l'informatique et le développement.
+            </p>
+            <p>
+                Nous encourageons la créativité, le partage des connaissances
+                et l'apprentissage en équipe.
+            </p>
+
+            <img src="images/separateur.svg" alt="" width="600" height="12">
+
+            <h2>Pourquoi nous rejoindre ?</h2>
+            <ul>
+                <li>Développer ses compétences en programmation.</li>
+                <li>Participer à des projets en équipe.</li>
+                <li>Découvrir de nouvelles technologies.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Présentation du club en vidéo</h2>
+            <video controls
+                   poster="images/video-poster.jpg"
+                   preload="metadata"
+                   width="640" height="360">
+                <source src="images/0.0-44.0.mp4" type="video/mp4">
+                Votre navigateur ne prend pas en charge la vidéo.
+                <a href="images/0.0-44.0.mp4">Télécharger la vidéo</a>.
+                <track src="presentation-fr.vtt"
+                       kind="captions"
+                       srclang="fr"
+                       label="Français"
+                       default>
+            </video>
+        </section>
+
+        <section>
+            <h2>Prochain rendez-vous</h2>
+            <p>
+                Notre prochain événement est le Hackathon prévu le
+                <time datetime="2026-12-10">10 décembre 2026</time>.
+                <a href="activites.html#hackathon">
+                    Découvrez le déroulement du Hackathon.
+                </a>
+            </p>
+        </section>
+
+        <section>
+            <h2>Localisation</h2>
+            <p>Consultez la carte pour localiser notre établissement.</p>
+            <iframe
+                title="Carte OpenStreetMap — localisation de TEK-UP"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=10.15%2C36.88%2C10.25%2C36.93&layer=mapnik"
+                width="600"
+                height="400"
+                loading="lazy">
+            </iframe>
+            <p>
+                <a href="https://www.openstreetmap.org/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Ouvrir OpenStreetMap
+                </a>
+            </p>
+        </section>
+    </main>
+
+    <!-- Information complémentaire, hors du contenu principal -->
+    <aside>
+        <h2>Le mot du président</h2>
+        <blockquote>
+            Apprendre à coder, c'est apprendre à transformer les idées en solutions.
+        </blockquote>
+        <p>Le président du TEK-UP Code Club</p>
+    </aside>
+
+    <footer>
+        <address>
+            Contact :
+            <a href="mailto:club@tek-up.tn?subject=Contact%20Code%20Club">
+                club@tek-up.tn
+            </a>
+            <br>
+            Téléphone :
+            <a href="tel:+21670000000">+216 70 000 000</a>
+        </address>
+        <small>&copy; 2026 &mdash; TEK-UP Code Club. Tous droits réservés.</small>
+    </footer>
+
+</body>
+</html>

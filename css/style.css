@@ -1,0 +1,574 @@
+/*
+  TP 4 — TEK-UP Code Club
+  Observations sur l'héritage :
+  Un élément <li> hérite notamment de body : font-family, font-size,
+  line-height et color. Les propriétés non héritées, comme margin,
+  padding et list-style-position, ne sont pas transmises automatiquement.
+
+  Modèle de boîte :
+  Avec box-sizing: border-box, la largeur déclarée d'une carte comprend
+  son contenu, son padding et ses bordures. Elle ne s'ajoute donc pas
+  à la largeur du conteneur. Dans DevTools > Calculé, relever la largeur
+  réelle de la carte selon la fenêtre et le conteneur affichés.
+*/
+
+/* =========================================================
+   1. Reset et fondations
+   ========================================================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--color-text);
+    background-color: var(--color-background);
+}
+
+img,
+video {
+    max-width: 100%;
+    height: auto;
+}
+
+/* =========================================================
+   2. Variables de couleurs
+   Les couleurs utilisées dans la feuille sont centralisées ici.
+   ========================================================= */
+:root {
+    --color-primary: #17324d;
+    --color-primary-light: #244b6b;
+    --color-accent: #e0a526;
+    --color-text: #263445;
+    --color-background: #f3f6fa;
+    --color-surface: #ffffff;
+    --color-border: #d6dee8;
+    --color-muted: #64748b;
+    --color-link: #145a8d;
+    --color-link-visited: #65458a;
+    --color-focus: #f0a51b;
+    --color-nav-hover: rgba(255, 255, 255, 0.14);
+    --color-shadow: rgba(20, 40, 60, 0.10);
+}
+
+/* =========================================================
+   3. Typographie et éléments de base
+   ========================================================= */
+h1,
+h2,
+h3 {
+    line-height: 1.25;
+    color: var(--color-primary);
+}
+
+h1 {
+    margin: 1rem 0;
+    font-size: 2rem;
+}
+
+h2 {
+    margin: 1.8rem 0 1rem;
+    padding-bottom: 0.45rem;
+    font-size: 1.55rem;
+    border-bottom: 2px solid var(--color-accent);
+}
+
+h3 {
+    margin: 1.2rem 0 0.7rem;
+    font-size: 1.2rem;
+}
+
+p,
+ul,
+ol,
+dl,
+table,
+figure {
+    margin-top: 0.8rem;
+    margin-bottom: 0.8rem;
+}
+
+blockquote {
+    margin: 1.2rem 0;
+    padding: 1rem 1.25rem;
+    border-left: 4px solid var(--color-accent);
+    background-color: var(--color-background);
+    font-style: italic;
+}
+
+abbr[title] {
+    text-decoration: underline dotted;
+    text-underline-offset: 0.2em;
+    cursor: help;
+}
+
+/* =========================================================
+   4. Boîtes, couleurs et fonds
+   ========================================================= */
+header,
+footer {
+    padding: 1.25rem max(1rem, calc((100% - 70rem) / 2));
+    color: var(--color-surface);
+    background-color: var(--color-primary);
+}
+
+header h1 {
+    color: var(--color-surface);
+}
+
+header > a {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+header img {
+    display: block;
+    width: 11.25rem;
+    height: auto;
+}
+
+main,
+body > aside {
+    width: min(100% - 2rem, 70rem);
+    margin: 1.5rem auto;
+}
+
+main {
+    padding: 1.5rem;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+}
+
+article,
+aside,
+fieldset {
+    margin: 1.25rem 0;
+    padding: 1.25rem;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 0.65rem;
+    box-shadow: 0 0.2rem 0.8rem var(--color-shadow);
+}
+
+figcaption {
+    margin-top: 0.45rem;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--color-border);
+    text-align: left;
+}
+
+th {
+    color: var(--color-primary);
+    background-color: var(--color-background);
+}
+
+caption {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+/* =========================================================
+   5. Liens et navigation
+   Ordre demandé : L-V-H-A, puis focus-visible.
+   ========================================================= */
+a:link {
+    color: var(--color-link);
+}
+
+a:visited {
+    color: var(--color-link-visited);
+}
+
+a:hover {
+    color: var(--color-primary-light);
+    text-decoration-thickness: 2px;
+}
+
+a:active {
+    color: var(--color-accent);
+}
+
+a:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+    border-radius: 0.15rem;
+}
+
+header nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+header nav li {
+    display: inline-block;
+    margin: 0.2rem 0.25rem 0.2rem 0;
+}
+
+header nav a,
+header nav a:link,
+header nav a:visited {
+    display: block;
+    padding: 0.55rem 0.85rem;
+    color: var(--color-surface);
+    text-decoration: none;
+    border-radius: 0.35rem;
+}
+
+header nav a:hover,
+header nav a:focus-visible {
+    color: var(--color-surface);
+    background-color: var(--color-nav-hover);
+}
+
+header nav a[aria-current="page"] {
+    color: var(--color-primary);
+    background-color: var(--color-accent);
+    font-weight: 700;
+}
+
+/* Petit repère ajouté après les liens PDF et les liens externes. */
+a[href$=".pdf"]::after {
+    content: " [PDF]";
+    font-size: 0.8em;
+}
+
+a[href^="http"]::after {
+    content: " ↗";
+    font-size: 0.85em;
+}
+
+footer a:link,
+footer a:visited {
+    color: var(--color-surface);
+}
+
+footer a:hover,
+footer a:focus-visible {
+    color: var(--color-accent);
+}
+
+/* =========================================================
+   6. Listes et lexique
+   ========================================================= */
+li::marker {
+    color: var(--color-accent);
+    font-weight: 700;
+}
+
+dt {
+    margin-top: 0.7rem;
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+dd {
+    margin-left: 1.5rem;
+    color: var(--color-muted);
+}
+
+/* =========================================================
+   7. Formulaire
+   ========================================================= */
+fieldset {
+    min-width: 0;
+}
+
+legend {
+    padding: 0 0.4rem;
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+input:not([type="radio"]):not([type="checkbox"]),
+select,
+textarea {
+    width: 100%;
+    max-width: 38rem;
+    padding: 0.65rem 0.75rem;
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 0.35rem;
+    font: inherit;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--color-primary);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+    border-color: var(--color-primary);
+}
+
+button {
+    padding: 0.7rem 1.1rem;
+    color: var(--color-surface);
+    background-color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+    border-radius: 0.4rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--color-primary-light);
+}
+
+button[type="reset"] {
+    color: var(--color-primary);
+    background-color: transparent;
+}
+
+button[type="reset"]:hover {
+    color: var(--color-surface);
+    background-color: var(--color-primary);
+}
+
+/* =========================================================
+   8. Pied de page
+   ========================================================= */
+footer {
+    margin-top: 2rem;
+}
+
+footer address {
+    margin-bottom: 0.8rem;
+    font-style: normal;
+}
+
+footer small {
+    font-size: 0.875rem;
+}
+
+
+/* =========================================================
+   TP 5 — Mise en page et responsive
+   ========================================================= */
+
+/* 1. En-tête et menu avec Flexbox */
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+}
+
+header > a {
+    flex: 0 0 auto;
+}
+
+header > h1 {
+    margin: 0;
+    font-size: 1.65rem;
+}
+
+header nav {
+    margin-left: auto;
+}
+
+header nav ul {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+header nav li {
+    display: block;
+    margin: 0;
+}
+
+header nav a,
+header nav a:link,
+header nav a:visited {
+    transition: background-color 200ms ease, color 200ms ease;
+}
+
+/* Les coordonnées du pied de page se répartissent sur une ligne
+   et reviennent à la ligne si l'espace est insuffisant. */
+footer address {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+}
+
+footer address br {
+    display: none;
+}
+
+/* 2. Grille des trois cartes d'activités */
+.grille-activites {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr));
+    gap: 1.25rem;
+    align-items: stretch;
+    margin: 1.25rem 0;
+}
+
+.grille-activites article {
+    min-width: 0;
+    margin: 0;
+    padding: 1.25rem;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 0.65rem;
+    box-shadow: 0 0.2rem 0.8rem var(--color-shadow);
+    transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.grille-activites article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.55rem 1.2rem var(--color-shadow);
+}
+
+/* La troisième carte correspond au Hackathon, qui joue ici le rôle
+   de carte "Sorties" demandé dans l'énoncé. */
+.grille-activites .carte-sorties {
+    grid-column: 1 / -1;
+}
+
+/* Images et médias fluides */
+img,
+video,
+iframe {
+    max-width: 100%;
+}
+
+.grille-activites figure {
+    margin-inline: 0;
+}
+
+.grille-activites img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.35rem;
+}
+
+/* 3. Le planning défile dans sa propre section sans élargir la page. */
+section#planning {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+section#planning table {
+    min-width: 34rem;
+}
+
+/* Les contenus longs ne doivent pas provoquer de débordement horizontal. */
+main,
+section,
+article,
+aside {
+    min-width: 0;
+}
+
+iframe {
+    width: 100%;
+}
+
+/* 4. Adaptation aux téléphones */
+@media (max-width: 600px) {
+    header {
+        gap: 0.65rem;
+    }
+
+    header > a img {
+        width: 6.5rem;
+        height: auto;
+    }
+
+    header > h1 {
+        flex: 1 1 10rem;
+        font-size: 1.35rem;
+    }
+
+    header nav {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    header nav ul {
+        flex-wrap: wrap;
+        gap: 0.25rem;
+    }
+
+    header nav li {
+        flex: 1 1 auto;
+    }
+
+    header nav a,
+    header nav a:link,
+    header nav a:visited {
+        text-align: center;
+        padding: 0.55rem 0.5rem;
+    }
+
+    main {
+        width: calc(100% - 1rem);
+        margin: 0.75rem auto;
+        padding: 0.85rem;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+
+    .grille-activites {
+        grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr));
+        gap: 0.85rem;
+    }
+
+    .grille-activites .carte-sorties {
+        grid-column: 1 / -1;
+    }
+
+    footer {
+        padding: 1rem;
+    }
+}
+
+/* Respect des préférences de réduction des animations. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
